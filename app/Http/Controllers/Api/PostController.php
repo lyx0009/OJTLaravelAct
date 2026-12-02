@@ -11,10 +11,18 @@ class PostController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         return response()->json(
-            Post::with('user')->withCount(['likes', 'comments'])->latest()->paginate(10)
+            Post::with('user', 'comments.user')
+                    ->withCount(['likes', 'comments'])
+                    ->withExists([
+                        'likedByUsers as is_liked' => function ($query) use ($request) {
+                            $query->where('user_id', $request->user()->id);
+                        }
+                    ])
+                    ->latest()
+                    ->paginate(10)
         );
     }
 
