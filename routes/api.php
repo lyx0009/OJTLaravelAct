@@ -12,31 +12,33 @@ use Illuminate\Support\Facades\Route;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-Route::get('/posts', [PostController::class, 'index']);
-Route::get('/posts/{post}', [PostController::class, 'show']);
-Route::get('/posts/{post}/comments', [CommentController::class, 'index']);
+// Route::get('/posts', [PostController::class, 'index']);
+// Route::get('/posts/{post}', [PostController::class, 'show']);
+// Route::get('/posts/{post}/comments', [CommentController::class, 'index']);
 
 // Authenticated routes
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
 
-    Route::prefix('users/{user}')->group(function () {
-        Route::get('/', [UserController::class, 'show']);
-        Route::put('/', [UserController::class, 'update']);
-        Route::patch('/', [UserController::class, 'update']);
-        Route::delete('/', [UserController::class, 'destroy']);
+    Route::prefix('users')->group(function () {
+        Route::get('/', [UserController::class, 'index']);
+        Route::get('/{user}', [UserController::class, 'show']);
+        Route::put('/{user}', [UserController::class, 'update']);
+        Route::patch('/{user}', [UserController::class, 'update']);
+        Route::delete('/{user}', [UserController::class, 'destroy']);
     });
 
-    Route::prefix('posts/{post}')->group(function () {
-        Route::get('/', [PostController::class, 'show']);
+    Route::prefix('posts')->group(function () {
+        Route::get('/', [PostController::class, 'index']);
+        Route::get('/{post}', [PostController::class, 'show']);
         Route::post('/', [PostController::class, 'store']);
-        Route::put('/', [PostController::class, 'update']);
-        Route::patch('/', [PostController::class, 'update']);
-        Route::delete('/', [PostController::class, 'destroy']);
+        Route::put('/{post}', [PostController::class, 'update']);
+        Route::patch('/{post}', [PostController::class, 'update']);
+        Route::delete('/{post}', [PostController::class, 'destroy']);
     });
 
-    Route::get('/posts', [PostController::class, 'index']);
+    // Route::get('/posts', [PostController::class, 'index']);
 
 
     Route::post('/posts/{post}/like', [LikeController::class, 'store']);
