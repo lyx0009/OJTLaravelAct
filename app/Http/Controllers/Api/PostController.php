@@ -13,6 +13,9 @@ class PostController extends Controller
      */
     public function index(Request $request)
     {
+
+        $perPage = $request->query('per_page', 10);
+
         return response()->json(
             Post::with('user', 'comments.user')
                     ->withCount(['likes', 'comments'])
@@ -31,6 +34,7 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'body' => ['required', 'string'],
