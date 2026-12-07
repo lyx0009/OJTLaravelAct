@@ -17,7 +17,15 @@ class PostController extends Controller
         $perPage = $request->query('per_page', 10);
 
         return response()->json(
-            Post::with('user', 'comments.user')
+            Post::with([
+                        'user',
+                        'comments' => function ($query) {
+                            $query -> with('user')
+                                -> latest()
+                                -> first();
+                        }
+
+                ])
                     ->withCount(['likes', 'comments'])
                     ->withExists([
                         'likedByUsers as is_liked' => function ($query) use ($request) {
@@ -25,7 +33,7 @@ class PostController extends Controller
                         }
                     ])
                     ->latest()
-                    ->paginate(10)
+                    ->paginate($perPage)
         );
     }
 
