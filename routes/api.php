@@ -45,6 +45,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/posts/{post}/like', [LikeController::class, 'destroy']);
 
     
+    Route::get('/posts/{post}/comments', [CommentController::class, 'show']);
     Route::post('/posts/{post}/comments', [CommentController::class, 'store']);
     Route::put('/comments/{comment}', [CommentController::class, 'update']);
     Route::patch('/comments/{comment}', [CommentController::class, 'update']);

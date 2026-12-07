@@ -36,6 +36,17 @@ class CommentController extends Controller
         return response()->json($comment->load('user'), 201);
     }
 
+
+    public function show(Post $post) {
+        $comments = $post->comments()->with('user')->get();
+
+        return response() ->json([
+            'comments' => $comments
+        ]);
+    }
+    
+    
+    
     public function update(Request $request, Comment $comment)
     {
         abort_unless($request->user()->id === $comment->user_id, 403);
